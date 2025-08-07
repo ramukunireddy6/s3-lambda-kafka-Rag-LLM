@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bank-log-ingestion
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bank-log-ingestion
+  template:
+    metadata:
+      labels:
+        app: bank-log-ingestion
+    spec:
+      containers:
+        - name: bank-log-ingestion
+          image: your-docker-repo/bank-log-ingestion:latest
+          ports:
+            - containerPort: 8080
